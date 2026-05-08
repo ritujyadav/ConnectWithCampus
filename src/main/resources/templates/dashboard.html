@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Dashboard')}"></head>
+<body>
+
+    <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+    <main class="relative z-10 max-w-7xl mx-auto py-10 px-4 sm:px-6 lg:px-8 fade-in">
+
+        <!-- Welcome header -->
+        <div class="mb-8">
+            <h1 class="text-3xl font-extrabold text-white">
+                Welcome back, <span th:text="${username}" class="text-indigo-300">User</span>!
+            </h1>
+            <p class="text-indigo-300 mt-1">Here's an overview of your campus issue activity.</p>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+            <div class="glass-card rounded-2xl p-6 border-l-4 border-indigo-400 shadow">
+                <div class="flex items-center gap-4">
+                    <div class="p-3 bg-indigo-100 rounded-full text-indigo-600">
+                        <i class="fas fa-file-alt fa-2x"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Total Issues</p>
+                        <p class="text-3xl font-extrabold text-gray-900" th:text="${totalCount}">0</p>
+                    </div>
+                </div>
+            </div>
+            <div class="glass-card rounded-2xl p-6 border-l-4 border-yellow-400 shadow">
+                <div class="flex items-center gap-4">
+                    <div class="p-3 bg-yellow-100 rounded-full text-yellow-600">
+                        <i class="fas fa-clock fa-2x"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Pending</p>
+                        <p class="text-3xl font-extrabold text-gray-900" th:text="${pendingCount}">0</p>
+                    </div>
+                </div>
+            </div>
+            <div class="glass-card rounded-2xl p-6 border-l-4 border-green-400 shadow">
+                <div class="flex items-center gap-4">
+                    <div class="p-3 bg-green-100 rounded-full text-green-600">
+                        <i class="fas fa-check-circle fa-2x"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Resolved</p>
+                        <p class="text-3xl font-extrabold text-gray-900" th:text="${resolvedCount}">0</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick action banner -->
+        <div class="glass-dark rounded-2xl p-8 text-white shadow-xl relative overflow-hidden">
+            <div class="relative z-10">
+                <h2 class="text-2xl font-bold mb-3">Have an issue on campus?</h2>
+                <p class="text-indigo-200 mb-6 max-w-lg">
+                    Whether it's a broken light, IT trouble, or maintenance — report it here and
+                    track its progress all the way to resolution.
+                </p>
+                <div class="flex gap-4 flex-wrap">
+                    <a href="/issues/new"
+                       class="inline-block bg-indigo-500 hover:bg-indigo-400 text-white px-8 py-3 rounded-xl font-bold transition shadow-lg">
+                        <i class="fas fa-plus mr-2"></i>Raise New Issue
+                    </a>
+                    <a href="/issues/my"
+                       class="inline-block bg-white/10 hover:bg-white/20 text-white px-8 py-3 rounded-xl font-bold transition">
+                        <i class="fas fa-list mr-2"></i>View My Issues
+                    </a>
+                </div>
+            </div>
+            <div class="absolute right-6 bottom-0 opacity-10">
+                <i class="fas fa-tools fa-10x"></i>
+            </div>
+        </div>
+
+    </main>
+
+    <div th:replace="~{fragments/navbar :: footer}"></div>
+
+</body>
+</html>

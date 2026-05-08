@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Report Issue')}"></head>
+<body>
+
+    <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+    <main class="relative z-10 max-w-3xl mx-auto py-12 px-4 sm:px-6 lg:px-8 fade-in">
+
+        <a href="/dashboard" class="inline-flex items-center gap-2 text-indigo-300 hover:text-white text-sm mb-6 transition">
+            <i class="fas fa-arrow-left"></i> Back to Dashboard
+        </a>
+
+        <div class="glass-card rounded-3xl overflow-hidden shadow-2xl">
+            <div class="bg-gradient-to-r from-indigo-600 to-indigo-500 px-8 py-6">
+                <h2 class="text-2xl font-extrabold text-white">
+                    <i class="fas fa-exclamation-triangle mr-2 text-indigo-200"></i>Report a Campus Issue
+                </h2>
+                <p class="text-indigo-100 text-sm mt-1">Fill in the details below and campus authorities will be notified.</p>
+            </div>
+
+            <form th:action="@{/issues/new}" th:object="${issue}" method="POST" class="p-8 space-y-6">
+
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Issue Title</label>
+                    <input type="text" th:field="*{title}" required
+                           placeholder="Brief, descriptive title (e.g. Broken light in Block B)"
+                           class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-indigo-500 outline-none text-sm transition">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Category</label>
+                    <select th:field="*{category}"
+                            class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-indigo-500 outline-none bg-white text-sm transition">
+                        <option value="Maintenance">Maintenance</option>
+                        <option value="Academic">Academic</option>
+                        <option value="Facility">Facility</option>
+                        <option value="IT">IT</option>
+                        <option value="Hostel">Hostel</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Description</label>
+                    <textarea th:field="*{description}" rows="5" required
+                              placeholder="Describe the problem in detail — location, severity, when it started..."
+                              class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-indigo-500 outline-none text-sm resize-none transition"></textarea>
+                </div>
+
+                <div class="flex items-center justify-end gap-3 pt-2">
+                    <a href="/dashboard"
+                       class="px-6 py-3 rounded-xl text-gray-600 hover:bg-gray-100 transition font-semibold text-sm">
+                        Cancel
+                    </a>
+                    <button type="submit"
+                            class="px-10 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-lg transition active:scale-95 text-sm">
+                        <i class="fas fa-paper-plane mr-2"></i>Submit Issue
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <div th:replace="~{fragments/navbar :: footer}"></div>
+
+</body>
+</html>

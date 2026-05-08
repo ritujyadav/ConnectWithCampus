@@ -1,0 +1,12 @@
+com\campusconnect\web\controller\IssueController.class
+com\campusconnect\web\repository\UserRepository.class
+com\campusconnect\web\entity\Issue$IssueBuilder.class
+com\campusconnect\web\entity\User$UserBuilder.class
+com\campusconnect\web\security\SecurityConfig.class
+com\campusconnect\web\CampusConnectApplication.class
+com\campusconnect\web\repository\IssueRepository.class
+com\campusconnect\web\security\CustomUserDetailsService.class
+com\campusconnect\web\entity\User.class
+com\campusconnect\web\entity\Issue.class
+com\campusconnect\web\controller\AuthController.class
+com\campusconnect\web\controller\AdminController.class

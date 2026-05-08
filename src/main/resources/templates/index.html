@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Welcome')}"></head>
+<body>
+
+    <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+    <!-- ── Hero ── -->
+    <section class="relative z-10 py-20 px-4 text-center fade-in">
+        <div class="max-w-4xl mx-auto">
+            <span class="inline-block bg-indigo-500/30 text-indigo-200 text-xs font-semibold px-4 py-1.5 rounded-full mb-6 tracking-widest uppercase border border-indigo-400/30">
+                Student Issue Portal
+            </span>
+            <h1 class="text-5xl md:text-6xl font-extrabold text-white leading-tight mb-6">
+                Empowering voices <br>
+                <span class="text-indigo-300">Improving Spaces</span>
+                <span class="text-indigo-300">Your campus is your home let's keep it at its best.</span>
+            </h1>
+            <p class="text-indigo-200 text-lg md:text-xl max-w-2xl mx-auto mb-10">
+                Report campus problems, track their progress in real-time, and watch your
+                college environment improve — all in one place.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="/login"
+                   class="glass-dark text-white font-bold px-10 py-4 rounded-xl shadow transition text-lg hover:bg-white/20">
+                    <i class="fas fa-sign-in-alt mr-2"></i>Sign In
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Stats strip ── -->
+    <section class="relative z-10 py-8 px-4">
+        <div class="max-w-4xl mx-auto glass-dark rounded-2xl px-8 py-6 grid grid-cols-3 gap-6 text-center">
+            <div>
+                <p class="text-3xl font-extrabold text-white">0+</p>
+                <p class="text-indigo-300 text-sm mt-1">Issues Resolved</p>
+            </div>
+            <div class="border-x border-white/10">
+                <p class="text-3xl font-extrabold text-white">1,50+</p>
+                <p class="text-indigo-300 text-sm mt-1">Students Registered</p>
+            </div>
+            <div>
+                <p class="text-3xl font-extrabold text-white">&lt;24h</p>
+                <p class="text-indigo-300 text-sm mt-1">Avg. Response Time</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Features ── -->
+    <section class="relative z-10 py-16 px-4">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-center text-3xl font-extrabold text-white mb-12">
+                Everything you need to improve campus life
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <div class="glass-card rounded-2xl p-8 hover:shadow-xl transition">
+                    <div class="bg-indigo-100 w-12 h-12 rounded-xl flex items-center justify-center mb-5">
+                        <i class="fas fa-bolt text-indigo-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-gray-900 font-bold text-lg mb-2">Instant Reporting</h3>
+                    <p class="text-gray-500 text-sm">Submit any campus issue in seconds — maintenance, IT, facilities, or academics — from any device.</p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-8 hover:shadow-xl transition">
+                    <div class="bg-yellow-100 w-12 h-12 rounded-xl flex items-center justify-center mb-5">
+                        <i class="fas fa-search text-yellow-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-gray-900 font-bold text-lg mb-2">Real-time Tracking</h3>
+                    <p class="text-gray-500 text-sm">Watch your issue move from PENDING → IN PROGRESS → RESOLVED with full status history.</p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-8 hover:shadow-xl transition">
+                    <div class="bg-green-100 w-12 h-12 rounded-xl flex items-center justify-center mb-5">
+                        <i class="fas fa-shield-alt text-green-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-gray-900 font-bold text-lg mb-2">Admin Oversight</h3>
+                    <p class="text-gray-500 text-sm">Administrators get a dedicated panel to review, prioritise, and resolve reported issues efficiently.</p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-8 hover:shadow-xl transition">
+                    <div class="bg-blue-100 w-12 h-12 rounded-xl flex items-center justify-center mb-5">
+                        <i class="fas fa-users text-blue-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-gray-900 font-bold text-lg mb-2">Community Focused</h3>
+                    <p class="text-gray-500 text-sm">Built for and by students. Every reported issue makes the campus a little better for everyone.</p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-8 hover:shadow-xl transition">
+                    <div class="bg-purple-100 w-12 h-12 rounded-xl flex items-center justify-center mb-5">
+                        <i class="fas fa-lock text-purple-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-gray-900 font-bold text-lg mb-2">Secure by Default</h3>
+                    <p class="text-gray-500 text-sm">Role-based access control ensures students and administrators each see only what they need.</p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-8 hover:shadow-xl transition">
+                    <div class="bg-red-100 w-12 h-12 rounded-xl flex items-center justify-center mb-5">
+                        <i class="fas fa-chart-bar text-red-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-gray-900 font-bold text-lg mb-2">Dashboard Insights</h3>
+                    <p class="text-gray-500 text-sm">Your personal dashboard shows total, pending, and resolved issues at a glance.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ── CTA banner ── -->
+    <section class="relative z-10 py-16 px-4 text-center">
+        <div class="max-w-2xl mx-auto glass-dark rounded-3xl px-8 py-12">
+            <h2 class="text-3xl font-extrabold text-white mb-4">Ready to make a difference?</h2>
+            <p class="text-indigo-300 mb-8">Join hundreds of students already using CampusConnect to improve their college.</p>
+            <a href="/register"
+               class="inline-block bg-indigo-500 hover:bg-indigo-400 text-white font-bold px-12 py-4 rounded-xl text-lg shadow-xl transition">
+                Create Your Free Account
+            </a>
+        </div>
+    </section>
+
+    <div th:replace="~{fragments/navbar :: footer}"></div>
+
+</body>
+</html>

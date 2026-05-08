@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title} + ' | CampusConnect'">CampusConnect</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* ── Global background: uu2.png on every page ── */
+        body {
+            visibility: hidden;
+            background-image: url('/images/uu2.png');
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+        /* Dark overlay so text stays readable over the image */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 10, 60, 0.62);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* All page content sits above the background */
+        header, main, footer, nav { position: relative; z-index: 1; }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+        .glass-dark {
+            background: rgba(30, 27, 75, 0.55);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255,255,255,0.12);
+        }
+        .fade-in {
+            animation: fadeIn 0.45s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        /* Status badge helpers */
+        .badge-pending    { background:#fef3c7; color:#92400e; }
+        .badge-progress   { background:#dbeafe; color:#1e40af; }
+        .badge-resolved   { background:#d1fae5; color:#065f46; }
+    </style>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            document.body.style.visibility = 'visible';
+        });
+    </script>
+</head>
+<body></body>
+</html>

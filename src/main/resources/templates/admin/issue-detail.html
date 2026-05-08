@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Issue Detail')}"></head>
+<body>
+
+    <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+    <main class="relative z-10 max-w-3xl mx-auto py-10 px-4 fade-in">
+
+        <a href="/admin" class="inline-flex items-center gap-2 text-indigo-300 hover:text-white text-sm mb-6 transition">
+            <i class="fas fa-arrow-left"></i> Back to Admin Panel
+        </a>
+
+        <div class="glass-card rounded-3xl p-8 shadow-2xl">
+            <h1 class="text-2xl font-extrabold text-gray-900 mb-1" th:text="${issue.title}">Issue Title</h1>
+            <p class="text-xs text-gray-400 mb-6" th:text="'Reported on ' + ${#temporals.format(issue.createdAt, 'dd MMM yyyy, HH:mm')}">Date</p>
+
+            <div class="grid grid-cols-2 gap-4 mb-6 text-sm">
+                <div class="bg-gray-50 rounded-xl p-4">
+                    <p class="text-xs text-gray-400 font-semibold uppercase mb-1">Reported By</p>
+                    <p class="font-bold text-gray-800" th:text="${issue.user != null ? issue.user.name + ' (@' + issue.user.username + ')' : 'Unknown'}">User</p>
+                </div>
+                <div class="bg-gray-50 rounded-xl p-4">
+                    <p class="text-xs text-gray-400 font-semibold uppercase mb-1">Category</p>
+                    <p class="font-bold text-indigo-700" th:text="${issue.category}">Category</p>
+                </div>
+            </div>
+
+            <div class="bg-gray-50 rounded-xl p-4 mb-6">
+                <p class="text-xs text-gray-400 font-semibold uppercase mb-2">Description</p>
+                <p class="text-gray-700 text-sm leading-relaxed" th:text="${issue.description}">Full description here.</p>
+            </div>
+
+            <!-- Status update form -->
+            <div class="border-t pt-6">
+                <p class="text-sm font-bold text-gray-700 mb-3">Update Status</p>
+                <form th:action="@{/admin/issues/{id}/status(id=${issue.id})}" method="POST"
+                      class="flex items-center gap-4">
+                    <select name="status"
+                            class="border border-gray-300 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-white flex-1">
+                        <option value="PENDING"     th:selected="${issue.status == 'PENDING'}">Pending</option>
+                        <option value="IN_PROGRESS" th:selected="${issue.status == 'IN_PROGRESS'}">In Progress</option>
+                        <option value="RESOLVED"    th:selected="${issue.status == 'RESOLVED'}">Resolved</option>
+                    </select>
+                    <button type="submit"
+                            class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-8 py-2.5 rounded-xl transition shadow">
+                        Update
+                    </button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <div th:replace="~{fragments/navbar :: footer}"></div>
+
+</body>
+</html>
